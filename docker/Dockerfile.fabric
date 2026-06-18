@@ -1,0 +1,24 @@
+FROM hyperledger/fabric-tools:2.4.9
+
+USER root
+
+ENV FABRIC_CFG_PATH=/workspace/e-waste-blockchain-tracker/config
+ENV FABRIC_CHANNEL_NAME=mychannel
+ENV FABRIC_CHAINCODE_NAME=ewaste
+ENV FABRIC_CHAINCODE_LANGUAGE=javascript
+ENV IMAGE_TAG=2.4.9
+ENV CA_IMAGE_TAG=1.5.5
+
+WORKDIR /workspace/e-waste-blockchain-tracker
+
+COPY chaincode/ ./chaincode/
+COPY config/ ./config/
+COPY scripts/startFabric.sh ./scripts/startFabric.sh
+COPY scripts/stopFabric.sh ./scripts/stopFabric.sh
+COPY scripts/cleanFabric.sh ./scripts/cleanFabric.sh
+COPY scripts/enrollAdmin.js ./scripts/enrollAdmin.js
+COPY scripts/registerUser.js ./scripts/registerUser.js
+
+RUN chmod +x ./scripts/startFabric.sh ./scripts/stopFabric.sh ./scripts/cleanFabric.sh
+
+CMD ["/bin/bash"]

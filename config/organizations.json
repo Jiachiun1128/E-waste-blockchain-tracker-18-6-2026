@@ -1,0 +1,105 @@
+{
+  "defaultOrganization": "org1",
+  "organizations": {
+    "org1": {
+      "key": "org1",
+      "mspId": "Org1MSP",
+      "organizationName": "Malaysia Producer Consortium",
+      "role": "PRODUCER",
+      "applicationRole": "producer",
+      "connectionProfile": "config/connection-org1.json",
+      "walletPath": "api/wallet",
+      "adminIdentity": "admin-org1",
+      "appIdentity": "appUser-org1",
+      "caName": "ca-org1",
+      "caUrl": "https://localhost:7054",
+      "caAdminId": "admin",
+      "caAdminSecret": "adminpw",
+      "affiliation": "org1.department1",
+      "peer": "peer0.org1.example.com",
+      "peerUrl": "grpcs://localhost:7051",
+      "eventUrl": "grpcs://localhost:7051",
+      "location": {
+        "country": "Malaysia",
+        "state": "Kuala Lumpur",
+        "city": "Kuala Lumpur",
+        "facility": "Kuala Lumpur Producer Registration Hub"
+      }
+    },
+    "org2": {
+      "key": "org2",
+      "mspId": "Org2MSP",
+      "organizationName": "Klang Valley Collection Centre",
+      "role": "COLLECTOR",
+      "applicationRole": "collector",
+      "connectionProfile": "config/connection-org2.json",
+      "walletPath": "api/wallet",
+      "adminIdentity": "admin-org2",
+      "appIdentity": "appUser-org2",
+      "caName": "ca-org2",
+      "caUrl": "https://localhost:8054",
+      "caAdminId": "admin",
+      "caAdminSecret": "adminpw",
+      "affiliation": "org2.department1",
+      "peer": "peer0.org2.example.com",
+      "peerUrl": "grpcs://localhost:9051",
+      "eventUrl": "grpcs://localhost:9051",
+      "location": {
+        "country": "Malaysia",
+        "state": "Selangor",
+        "city": "Shah Alam",
+        "facility": "Shah Alam E-Waste Collection Centre"
+      }
+    },
+    "org3": {
+      "key": "org3",
+      "mspId": "Org3MSP",
+      "organizationName": "Penang Certified Recycling Facility",
+      "role": "RECYCLER",
+      "applicationRole": "recycler",
+      "connectionProfile": "config/connection-org3.json",
+      "walletPath": "api/wallet",
+      "adminIdentity": "admin-org3",
+      "appIdentity": "appUser-org3",
+      "caName": "ca-org3",
+      "caUrl": "https://localhost:11054",
+      "caAdminId": "admin",
+      "caAdminSecret": "adminpw",
+      "affiliation": "org3.department1",
+      "peer": "peer0.org3.example.com",
+      "peerUrl": "grpcs://localhost:11051",
+      "eventUrl": "grpcs://localhost:11051",
+      "location": {
+        "country": "Malaysia",
+        "state": "Penang",
+        "city": "Bayan Lepas",
+        "facility": "Bayan Lepas Certified Recycling Plant"
+      }
+    },
+    "org4": {
+      "key": "org4",
+      "mspId": "Org4MSP",
+      "organizationName": "Malaysia Environmental Audit Authority",
+      "role": "AUDITOR",
+      "applicationRole": "auditor",
+      "connectionProfile": "config/connection-org4.json",
+      "walletPath": "api/wallet",
+      "adminIdentity": "admin-org4",
+      "appIdentity": "appUser-org4",
+      "caName": "ca-org4",
+      "caUrl": "https://localhost:12054",
+      "caAdminId": "admin",
+      "caAdminSecret": "adminpw",
+      "affiliation": "org4.department1",
+      "peer": "peer0.org4.example.com",
+      "peerUrl": "grpcs://localhost:12051",
+      "eventUrl": "grpcs://localhost:12051",
+      "location": {
+        "country": "Malaysia",
+        "state": "Putrajaya",
+        "city": "Putrajaya",
+        "facility": "Putrajaya Environmental Audit Office"
+      }
+    }
+  }
+}

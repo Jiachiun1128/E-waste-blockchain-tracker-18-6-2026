@@ -1,0 +1,13 @@
+participantId,fullName,email,programme,priorBlockchainExperience,priorEwasteKnowledge,assignedOrder,consentRecorded
+P001,Aiman Hakim,aiman.hakim.2026@gmail.com,MSc Information Technology,Low,Medium,baseline-first,yes
+P002,Nur Aisyah,nur.aisyah.2026@yahoo.com,MSc Data Science,None,Low,blockchain-first,yes
+P003,Lim Wei Ming,lim.weiming.2026@outlook.com,MSc Cybersecurity,Medium,Medium,baseline-first,yes
+P004,Priya Nair,priya.nair.2026@hotmail.com,MSc Software Engineering,Low,High,blockchain-first,yes
+P005,Siti Mariam,siti.mariam.2026@gmail.com,MSc Information Systems,None,Low,baseline-first,yes
+P006,Daniel Tan,daniel.tan.2026@yahoo.com,MSc Computer Science,Medium,Medium,blockchain-first,yes
+P007,Farah Izzati,farah.izzati.2026@outlook.com,MSc Environmental Technology,Low,High,baseline-first,yes
+P008,Arjun Menon,arjun.menon.2026@gmail.com,MSc Information Technology,High,Medium,blockchain-first,yes
+P009,Chong Mei Lin,chong.meilin.2026@yahoo.com,MSc Data Analytics,None,Medium,baseline-first,yes
+P010,Hazim Roslan,hazim.roslan.2026@hotmail.com,MSc Software Engineering,Low,Low,blockchain-first,yes
+P011,Anita Joseph,anita.joseph.2026@gmail.com,MSc Cybersecurity,Medium,High,baseline-first,yes
+P012,Rizal Faiz,rizal.faiz.2026@outlook.com,MSc Computer Science,Low,Medium,blockchain-first,yes

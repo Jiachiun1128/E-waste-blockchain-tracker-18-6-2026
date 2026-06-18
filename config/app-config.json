@@ -1,0 +1,81 @@
+{
+  "project": {
+    "name": "e-waste-blockchain-tracker",
+    "title": "Blockchain-Based Circular Economy Platform for E-Waste Tracking",
+    "countryFocus": "Malaysia",
+    "domain": [
+      "Sustainable Technology",
+      "Supply Chain Management",
+      "Blockchain Applications"
+    ],
+    "license": "Apache-2.0"
+  },
+  "runtime": {
+    "nodeVersion": "18",
+    "fabricVersion": "2.4.9",
+    "fabricCaVersion": "1.5.5",
+    "dockerComposeCommand": "docker-compose"
+  },
+  "paths": {
+    "projectRoot": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker",
+    "fabricSamples": "/home/leo/Desktop/FYP/fabric-samples",
+    "fabricTestNetwork": "/home/leo/Desktop/FYP/fabric-samples/test-network",
+    "fabricBin": "/home/leo/Desktop/FYP/fabric-samples/bin",
+    "chaincode": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/chaincode/javascript",
+    "wallet": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet"
+  },
+  "fabric": {
+    "channelName": "mychannel",
+    "chaincodeName": "ewaste",
+    "chaincodeLanguage": "javascript",
+    "imageTag": "2.4.9",
+    "caImageTag": "1.5.5",
+    "stateDatabase": "couchdb"
+  },
+  "organizations": {
+    "producer": "Org1MSP",
+    "collector": "Org2MSP",
+    "recycler": "Org3MSP",
+    "auditor": "Org4MSP"
+  },
+  "malaysiaFacilities": {
+    "Org1MSP": {
+      "country": "Malaysia",
+      "state": "Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "facility": "Kuala Lumpur Producer Registration Hub"
+    },
+    "Org2MSP": {
+      "country": "Malaysia",
+      "state": "Selangor",
+      "city": "Shah Alam",
+      "facility": "Shah Alam E-Waste Collection Centre"
+    },
+    "Org3MSP": {
+      "country": "Malaysia",
+      "state": "Penang",
+      "city": "Bayan Lepas",
+      "facility": "Bayan Lepas Certified Recycling Plant"
+    },
+    "Org4MSP": {
+      "country": "Malaysia",
+      "state": "Putrajaya",
+      "city": "Putrajaya",
+      "facility": "Putrajaya Environmental Audit Office"
+    }
+  },
+  "evaluationTargets": {
+    "minimumThroughputTps": 100,
+    "maximumCommitLatencySeconds": 2,
+    "minimumAuditTimeReductionPercent": 50,
+    "minimumConcurrentUsers": 10,
+    "maximumConcurrentUsers": 100,
+    "userStudyParticipants": 12
+  },
+  "api": {
+    "blockchainApiPort": 3000,
+    "baselineApiPort": 3002,
+    "frontendPort": 3001,
+    "nginxPort": 8080
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "deviceId": "DEV_MY001A",
+  "category": "Small IT and Telecommunication Equipment",
+  "manufacturer": "Samsung",
+  "model": "Galaxy Tab S8",
+  "serialNumber": "SN-MY2026A001",
+  "weightKg": 0.58,
+  "productionDate": "2025-01-15",
+  "currentOwner": "Org1MSP",
+  "status": "MANUFACTURED",
+  "qrCode": "QR-DEV_MY001A",
+  "nfcTagId": "NFC-MY2026A001",
+  "hazardousMaterials": [
+    "Lead",
+    "Lithium Battery"
+  ],
+  "complianceRegion": "Malaysia-E-Waste",
+  "createdAt": "2025-01-16T09:00:00Z",
+  "updatedAt": "2025-01-16T09:00:00Z",
+  "metadata": {
+    "source": "malaysia-synthetic-generator",
+    "batchId": "MY-BATCH-20260428",
+    "dataQualityScore": 0.97
+  }
+}

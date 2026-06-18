@@ -1,0 +1,75 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: e-waste-blockchain-tracker
+    country_focus: malaysia
+
+rule_files: []
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+scrape_configs:
+  - job_name: prometheus
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - prometheus:9090
+        labels:
+          component: monitoring
+
+  - job_name: alertmanager
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - alertmanager:9093
+        labels:
+          component: monitoring
+
+  - job_name: nginx
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - nginx-exporter:9113
+        labels:
+          component: reverse-proxy
+
+  - job_name: blockchain-api
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - ewaste-api:3000
+        labels:
+          component: blockchain-api
+          runtime: nodejs
+          network: hyperledger-fabric
+
+  - job_name: centralized-baseline-api
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - ewaste-baseline:3002
+        labels:
+          component: baseline-api
+          runtime: nodejs
+          database: postgresql
+
+  - job_name: postgres
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - postgres-exporter:9187
+        labels:
+          component: baseline-database
+
+  - job_name: cadvisor
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - cadvisor:8080
+        labels:
+          component: container-runtime

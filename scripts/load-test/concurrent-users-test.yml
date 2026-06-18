@@ -1,0 +1,83 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 45
+      arrivalRate: 10
+      name: "10 concurrent-user approximation"
+    - duration: 45
+      arrivalRate: 25
+      name: "25 concurrent-user approximation"
+    - duration: 45
+      arrivalRate: 50
+      name: "50 concurrent-user approximation"
+    - duration: 60
+      arrivalRate: 100
+      name: "100 concurrent-user approximation"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+  ensure:
+    thresholds:
+      - http.response_time.p95: 2000
+      - http.codes.200: 90
+
+scenarios:
+  - name: "Producer dashboard session"
+    weight: 30
+    flow:
+      - get:
+          url: "/devices"
+          headers:
+            X-API-Token: "malaysia-producer-consortium-access-token"
+            X-Organization-MSP: "Org1MSP"
+      - think: 1
+      - get:
+          url: "/analytics/summary"
+          headers:
+            X-API-Token: "malaysia-producer-consortium-access-token"
+            X-Organization-MSP: "Org1MSP"
+
+  - name: "Collector provenance session"
+    weight: 25
+    flow:
+      - get:
+          url: "/devices"
+          headers:
+            X-API-Token: "klang-valley-collection-access-token"
+            X-Organization-MSP: "Org2MSP"
+      - think: 1
+      - get:
+          url: "/devices/DEV_INIT001/history"
+          headers:
+            X-API-Token: "klang-valley-collection-access-token"
+            X-Organization-MSP: "Org2MSP"
+
+  - name: "Recycler review session"
+    weight: 20
+    flow:
+      - get:
+          url: "/devices"
+          headers:
+            X-API-Token: "penang-recycling-facility-access-token"
+            X-Organization-MSP: "Org3MSP"
+      - think: 1
+      - get:
+          url: "/analytics/summary"
+          headers:
+            X-API-Token: "penang-recycling-facility-access-token"
+            X-Organization-MSP: "Org3MSP"
+
+  - name: "Auditor traceability session"
+    weight: 25
+    flow:
+      - get:
+          url: "/audit/DEV_INIT001"
+          headers:
+            X-API-Token: "malaysia-environmental-audit-access-token"
+            X-Organization-MSP: "Org4MSP"
+      - think: 1
+      - get:
+          url: "/devices/DEV_INIT001/history"
+          headers:
+            X-API-Token: "malaysia-environmental-audit-access-token"
+            X-Organization-MSP: "Org4MSP"

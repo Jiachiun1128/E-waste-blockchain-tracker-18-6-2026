@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "user.schema.json",
+  "title": "Stakeholder User",
+  "description": "Schema for a synthetic Malaysia-focused stakeholder user record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "userId",
+    "fullName",
+    "email",
+    "organizationMsp",
+    "organizationName",
+    "role",
+    "isActive",
+    "createdAt"
+  ],
+  "properties": {
+    "userId": {
+      "type": "string",
+      "pattern": "^USR_[A-Z0-9]{6,12}$",
+      "description": "Unique synthetic user identifier."
+    },
+    "fullName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Synthetic stakeholder name."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^[A-Za-z0-9._%+-]+@(gmail\\.com|yahoo\\.com|outlook\\.com|hotmail\\.com|proton\\.me)$",
+      "description": "Synthetic stakeholder email using a common public email domain."
+    },
+    "organizationMsp": {
+      "type": "string",
+      "enum": [
+        "Org1MSP",
+        "Org2MSP",
+        "Org3MSP",
+        "Org4MSP"
+      ],
+      "description": "Hyperledger Fabric MSP identifier linked to the stakeholder."
+    },
+    "organizationName": {
+      "type": "string",
+      "enum": [
+        "Malaysia Producer Consortium",
+        "Klang Valley Collection Centre",
+        "Penang Certified Recycling Facility",
+        "Malaysia Environmental Audit Authority"
+      ],
+      "description": "Human-readable Malaysia-focused organization name."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "PRODUCER",
+        "COLLECTOR",
+        "RECYCLER",
+        "AUDITOR"
+      ],
+      "description": "Application-level stakeholder role."
+    },
+    "isActive": {
+      "type": "boolean",
+      "description": "Flag indicating whether the synthetic user is active."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "User creation timestamp."
+    }
+  }
+}

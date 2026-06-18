@@ -1,0 +1,215 @@
+/* Form layouts keep data entry clear and aligned across dashboard pages */
+.device-form,
+.search-form {
+  display: grid;
+  gap: 16px;
+}
+
+.device-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.search-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+/* Field labels use strong but readable weight for professional data-entry screens */
+.device-form label,
+.search-form label,
+.notes-field {
+  display: grid;
+  gap: 8px;
+  color: var(--slate-700);
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+/* Inputs and selects use clean white surfaces with subtle borders */
+.device-form input,
+.device-form select,
+.search-form input,
+.notes-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--slate-900);
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.device-form input,
+.device-form select,
+.search-form input {
+  min-height: 46px;
+  padding: 11px 13px;
+}
+
+/* Multi-select fields provide enough height for material selection */
+.device-form select[multiple] {
+  min-height: 138px;
+  padding: 10px;
+}
+
+.notes-field textarea {
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* Focus treatment supports keyboard users and keeps the sustainability color palette */
+.device-form input:focus,
+.device-form select:focus,
+.search-form input:focus,
+.notes-field textarea:focus {
+  outline: none;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+  background: #ffffff;
+}
+
+/* Full-width form elements span both columns on desktop */
+.full-width,
+.device-form .primary-button,
+.form-errors {
+  grid-column: 1 / -1;
+}
+
+/* Shared button styling keeps actions visually consistent */
+.primary-button,
+.secondary-button,
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+/* Primary actions use the strongest project color treatment */
+.primary-button {
+  min-height: 46px;
+  padding: 12px 18px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--teal-700), var(--eco-600));
+  box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24);
+}
+
+/* Secondary actions remain visible without competing with primary actions */
+.secondary-button {
+  min-height: 42px;
+  padding: 10px 15px;
+  color: var(--teal-700);
+  background: var(--teal-100);
+}
+
+/* Small row-level actions stay compact inside tables */
+.small-button {
+  min-height: 34px;
+  padding: 7px 11px;
+  color: #ffffff;
+  background: var(--slate-800);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.small-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Disabled buttons preserve layout while communicating inactive state */
+.primary-button:disabled,
+.secondary-button:disabled,
+.small-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Validation messages are clear, direct, and visually separated */
+.form-errors {
+  margin: 0;
+  padding: 14px 14px 14px 34px;
+  border: 1px solid #fecdd3;
+  border-radius: 16px;
+  color: var(--rose-700);
+  background: var(--rose-50);
+  line-height: 1.5;
+}
+
+/* Search box supports quick table filtering */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(430px, 100%);
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--slate-500);
+  background: var(--slate-50);
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--slate-900);
+  background: transparent;
+}
+
+/* Transfer summary blocks make ownership changes easy to verify */
+.transfer-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.transfer-summary div,
+.transfer-target {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--slate-50);
+}
+
+.transfer-summary small,
+.transfer-target span,
+.transfer-target small {
+  display: block;
+  color: var(--slate-500);
+  font-weight: 800;
+}
+
+.transfer-summary strong,
+.transfer-target strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--slate-900);
+}
+
+/* Transfer target card highlights the next approved lifecycle owner */
+.transfer-target {
+  margin-bottom: 16px;
+  background: var(--teal-50);
+}
+
+.transfer-target strong {
+  color: var(--teal-700);
+}
+
+/* Row action groups prevent buttons from becoming crowded */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}

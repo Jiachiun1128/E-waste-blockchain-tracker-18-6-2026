@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "transaction.schema.json",
+  "title": "E-Waste Transaction",
+  "description": "Schema for a synthetic Malaysia-focused e-waste custody transaction record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transactionId",
+    "deviceId",
+    "action",
+    "fromOwner",
+    "toOwner",
+    "statusBefore",
+    "statusAfter",
+    "timestamp",
+    "actorUserId",
+    "location",
+    "evidenceHash",
+    "notes"
+  ],
+  "properties": {
+    "transactionId": {
+      "type": "string",
+      "pattern": "^TX_[A-Z0-9]{8,16}$",
+      "description": "Unique transaction identifier."
+    },
+    "deviceId": {
+      "type": "string",
+      "pattern": "^DEV_[A-Z0-9]{6,12}$",
+      "description": "Device identifier linked to the transaction."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "TRANSFERRED",
+        "RECYCLED"
+      ],
+      "description": "Lifecycle action represented by the transaction."
+    },
+    "fromOwner": {
+      "type": "string",
+      "enum": [
+        "SYSTEM",
+        "Org1MSP",
+        "Org2MSP",
+        "Org3MSP",
+        "Org4MSP"
+      ],
+      "description": "Previous custodian organization."
+    },
+    "toOwner": {
+      "type": "string",
+      "enum": [
+        "Org1MSP",
+        "Org2MSP",
+        "Org3MSP",
+        "Org4MSP"
+      ],
+      "description": "New custodian organization."
+    },
+    "statusBefore": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "MANUFACTURED",
+        "IN_COLLECTION",
+        "IN_RECYCLING",
+        "RECYCLED"
+      ],
+      "description": "Device lifecycle status before the transaction."
+    },
+    "statusAfter": {
+      "type": "string",
+      "enum": [
+        "MANUFACTURED",
+        "IN_COLLECTION",
+        "IN_RECYCLING",
+        "RECYCLED"
+      ],
+      "description": "Device lifecycle status after the transaction."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Transaction timestamp."
+    },
+    "actorUserId": {
+      "type": "string",
+      "pattern": "^USR_[A-Z0-9]{6,12}$",
+      "description": "Synthetic user identifier that performed the transaction."
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "state",
+        "city",
+        "facility"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "enum": [
+            "Malaysia"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "facility": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        }
+      }
+    },
+    "evidenceHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of the synthetic transaction evidence payload."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Human-readable transaction note."
+    }
+  }
+}

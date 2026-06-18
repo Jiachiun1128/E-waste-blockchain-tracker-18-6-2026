@@ -1,0 +1,94 @@
+project:
+  name: e-waste-blockchain-tracker
+  title: Blockchain-Based Circular Economy Platform for E-Waste Tracking
+  countryFocus: Malaysia
+
+fabric:
+  version: 2.4.9
+  caVersion: 1.5.5
+  samplesDirectory: /home/leo/Desktop/FYP/fabric-samples
+  testNetworkDirectory: /home/leo/Desktop/FYP/fabric-samples/test-network
+  binaryDirectory: /home/leo/Desktop/FYP/fabric-samples/bin
+  channelName: mychannel
+  chaincodeName: ewaste
+  chaincodeLanguage: javascript
+  chaincodePath: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/chaincode/javascript
+  imageTag: 2.4.9
+  caImageTag: 1.5.5
+  stateDatabase: couchdb
+
+gateway:
+  defaultOrganization: org1
+  defaultIdentity: appUser-org1
+  walletPath: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet
+  discovery:
+    enabled: true
+    asLocalhost: true
+
+organizations:
+  org1:
+    mspId: Org1MSP
+    role: PRODUCER
+    organizationName: Malaysia Producer Consortium
+    connectionProfile: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org1.json
+    peer: peer0.org1.example.com
+    peerUrl: grpcs://localhost:7051
+    caName: ca-org1
+    caUrl: https://localhost:7054
+    adminIdentity: admin-org1
+    appIdentity: appUser-org1
+  org2:
+    mspId: Org2MSP
+    role: COLLECTOR
+    organizationName: Klang Valley Collection Centre
+    connectionProfile: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org2.json
+    peer: peer0.org2.example.com
+    peerUrl: grpcs://localhost:9051
+    caName: ca-org2
+    caUrl: https://localhost:8054
+    adminIdentity: admin-org2
+    appIdentity: appUser-org2
+  org3:
+    mspId: Org3MSP
+    role: RECYCLER
+    organizationName: Penang Certified Recycling Facility
+    connectionProfile: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org3.json
+    peer: peer0.org3.example.com
+    peerUrl: grpcs://localhost:11051
+    caName: ca-org3
+    caUrl: https://localhost:11054
+    adminIdentity: admin-org3
+    appIdentity: appUser-org3
+  org4:
+    mspId: Org4MSP
+    role: AUDITOR
+    organizationName: Malaysia Environmental Audit Authority
+    connectionProfile: /home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org4.json
+    peer: peer0.org4.example.com
+    peerUrl: grpcs://localhost:12051
+    caName: ca-org4
+    caUrl: https://localhost:12054
+    adminIdentity: admin-org4
+    appIdentity: appUser-org4
+
+malaysiaFacilities:
+  Org1MSP:
+    country: Malaysia
+    state: Kuala Lumpur
+    city: Kuala Lumpur
+    facility: Kuala Lumpur Producer Registration Hub
+  Org2MSP:
+    country: Malaysia
+    state: Selangor
+    city: Shah Alam
+    facility: Shah Alam E-Waste Collection Centre
+  Org3MSP:
+    country: Malaysia
+    state: Penang
+    city: Bayan Lepas
+    facility: Bayan Lepas Certified Recycling Plant
+  Org4MSP:
+    country: Malaysia
+    state: Putrajaya
+    city: Putrajaya
+    facility: Putrajaya Environmental Audit Office

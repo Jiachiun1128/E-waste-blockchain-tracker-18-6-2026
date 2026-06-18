@@ -1,0 +1,13 @@
+participantId,systemType,taskId,traceConfidence,reportedTrust,easeOfUse,perceivedTransparency,comments
+P001,blockchain,TASK_MY_001,5,5,4,5,Blockchain history made the custody trail easier to trust.
+P001,baseline,TASK_MY_001,3,3,4,3,Centralized records were readable but felt easier to modify.
+P002,blockchain,TASK_MY_002,4,5,4,5,The owner and provenance display was clear.
+P002,baseline,TASK_MY_002,3,3,3,3,The data was visible but audit confidence was lower.
+P003,blockchain,TASK_MY_003,5,5,4,5,Recycling status was easy to verify.
+P003,baseline,TASK_MY_003,4,3,4,3,The status was visible but tamper protection was unclear.
+P004,blockchain,TASK_MY_001,5,5,5,5,The dashboard improved traceability.
+P004,baseline,TASK_MY_001,3,3,4,3,The baseline system needed more trust evidence.
+P005,blockchain,TASK_MY_002,4,4,4,4,The custody owner was easy to identify.
+P005,baseline,TASK_MY_002,3,3,3,3,The centralized view was acceptable but less transparent.
+P006,blockchain,TASK_MY_003,5,5,4,5,The final recycling event increased confidence.
+P006,baseline,TASK_MY_003,4,3,4,3,The same answer was possible but less verifiable.

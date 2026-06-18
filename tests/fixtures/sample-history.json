@@ -1,0 +1,59 @@
+[
+  {
+    "transactionId": "TX_MY001A0001",
+    "deviceId": "DEV_MY001A",
+    "action": "CREATED",
+    "fromOwner": "SYSTEM",
+    "toOwner": "Org1MSP",
+    "statusBefore": "NONE",
+    "statusAfter": "MANUFACTURED",
+    "timestamp": "2025-01-16T09:00:00Z",
+    "actorUserId": "USR_MY001A",
+    "location": {
+      "country": "Malaysia",
+      "state": "Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "facility": "Kuala Lumpur Producer Registration Hub"
+    },
+    "evidenceHash": "260f735595d2afd52177a7eb06484f49d254f2b73160d8d251f16ce6375268fd",
+    "notes": "Device was registered in Malaysia by Org1MSP."
+  },
+  {
+    "transactionId": "TX_MY001A0002",
+    "deviceId": "DEV_MY001A",
+    "action": "TRANSFERRED",
+    "fromOwner": "Org1MSP",
+    "toOwner": "Org2MSP",
+    "statusBefore": "MANUFACTURED",
+    "statusAfter": "IN_COLLECTION",
+    "timestamp": "2025-01-20T10:30:00Z",
+    "actorUserId": "USR_MY002A",
+    "location": {
+      "country": "Malaysia",
+      "state": "Selangor",
+      "city": "Shah Alam",
+      "facility": "Shah Alam E-Waste Collection Centre"
+    },
+    "evidenceHash": "8a2bb7fd07f76795b3ec34668eb2fbf6743223cc89f4cf230db9b4edc67c513f",
+    "notes": "Device custody was transferred in Malaysia from Org1MSP to Org2MSP."
+  },
+  {
+    "transactionId": "TX_MY001A0003",
+    "deviceId": "DEV_MY001A",
+    "action": "TRANSFERRED",
+    "fromOwner": "Org2MSP",
+    "toOwner": "Org3MSP",
+    "statusBefore": "IN_COLLECTION",
+    "statusAfter": "IN_RECYCLING",
+    "timestamp": "2025-01-25T14:15:00Z",
+    "actorUserId": "USR_MY003A",
+    "location": {
+      "country": "Malaysia",
+      "state": "Penang",
+      "city": "Bayan Lepas",
+      "facility": "Bayan Lepas Certified Recycling Plant"
+    },
+    "evidenceHash": "cf8801a4a7e2f78ed898bc47f986343d35d901bc3f84be132bd190bbf6870da6",
+    "notes": "Device custody was transferred in Malaysia from Org2MSP to Org3MSP."
+  }
+]

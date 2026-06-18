@@ -1,0 +1,21 @@
+{
+  "short_name": "MY E-Waste",
+  "name": "Malaysia E-Waste Blockchain Tracking Platform",
+  "description": "React dashboard for Malaysia-focused e-waste provenance, custody transfer, recycling confirmation, and audit analytics.",
+  "icons": [
+    {
+      "src": "logo192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0f766e",
+  "background_color": "#f8fafc"
+}

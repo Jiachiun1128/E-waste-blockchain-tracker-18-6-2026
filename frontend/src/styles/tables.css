@@ -1,0 +1,179 @@
+/* Table container provides rounded edges and horizontal scroll support */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+/* Tables keep enough minimum width for professional B2B data review */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+/* Table header uses a subtle gradient to separate headings from records */
+thead {
+  background: linear-gradient(180deg, #ffffff, var(--slate-50));
+}
+
+th,
+td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--slate-500);
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td {
+  color: var(--slate-700);
+}
+
+/* Row hover helps users scan long device lists */
+tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+tbody tr:hover {
+  background: var(--slate-50);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Selected row shows the active audit or lifecycle target */
+.selected-row {
+  background: var(--teal-50);
+}
+
+.selected-row:hover {
+  background: #dcfdf7;
+}
+
+/* Link-like buttons preserve semantic button behavior */
+.link-button {
+  border: 0;
+  padding: 0;
+  color: var(--teal-700);
+  background: transparent;
+  font-weight: 950;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.table-subtext {
+  display: block;
+  margin-top: 3px;
+  color: var(--slate-500);
+  font-size: 0.82rem;
+}
+
+/* Status badges use restrained colors mapped to lifecycle meaning */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.status-manufactured {
+  color: var(--cyan-700);
+  background: var(--cyan-50);
+}
+
+.status-collection {
+  color: var(--amber-600);
+  background: var(--amber-50);
+}
+
+.status-recycling {
+  color: var(--purple-700);
+  background: var(--purple-50);
+}
+
+.status-recycled {
+  color: var(--eco-700);
+  background: var(--eco-50);
+}
+
+.status-unknown {
+  color: var(--slate-600);
+  background: var(--slate-100);
+}
+
+/* History list provides card-based provenance event reading */
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+}
+
+.history-item.expanded {
+  align-items: start;
+}
+
+/* Sequence number reinforces chronological provenance order */
+.history-item > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--teal-700), var(--eco-600));
+  font-weight: 950;
+}
+
+.history-item p {
+  margin: 5px 0;
+  color: var(--slate-600);
+}
+
+.history-item small {
+  color: var(--slate-500);
+  line-height: 1.5;
+}
+
+/* History titles align event action with status badge */
+.history-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* History details use two columns for readable audit evidence */
+.history-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+}

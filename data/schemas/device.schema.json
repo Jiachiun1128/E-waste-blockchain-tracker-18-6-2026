@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "device.schema.json",
+  "title": "E-Waste Device",
+  "description": "Schema for a synthetic Malaysia-focused e-waste device record used by the blockchain and centralized baseline systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deviceId",
+    "category",
+    "manufacturer",
+    "model",
+    "serialNumber",
+    "weightKg",
+    "productionDate",
+    "currentOwner",
+    "status",
+    "qrCode",
+    "nfcTagId",
+    "hazardousMaterials",
+    "complianceRegion",
+    "createdAt",
+    "updatedAt",
+    "metadata"
+  ],
+  "properties": {
+    "deviceId": {
+      "type": "string",
+      "pattern": "^DEV_[A-Z0-9]{6,12}$",
+      "description": "Unique device identifier used as the blockchain asset key."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Temperature Exchange Equipment",
+        "Screens and Monitors",
+        "Lamps",
+        "Large Equipment",
+        "Small Equipment",
+        "Small IT and Telecommunication Equipment"
+      ],
+      "description": "E-waste category based on WEEE-style classification."
+    },
+    "manufacturer": {
+      "type": "string",
+      "enum": [
+        "Apple",
+        "Samsung",
+        "Sony",
+        "Panasonic",
+        "Dell",
+        "HP",
+        "Lenovo",
+        "Huawei",
+        "LG",
+        "Microsoft",
+        "Philips",
+        "Canon",
+        "Epson",
+        "Acer",
+        "ASUS"
+      ],
+      "description": "Globally recognized electronics manufacturer name used for synthetic academic data."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Device model name."
+    },
+    "serialNumber": {
+      "type": "string",
+      "pattern": "^SN-[A-Z0-9]{8,14}$",
+      "description": "Synthetic manufacturer serial number."
+    },
+    "weightKg": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 250,
+      "description": "Device weight in kilograms."
+    },
+    "productionDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the device was produced."
+    },
+    "currentOwner": {
+      "type": "string",
+      "enum": [
+        "Org1MSP",
+        "Org2MSP",
+        "Org3MSP",
+        "Org4MSP"
+      ],
+      "description": "Current custodian organization MSP identifier."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "MANUFACTURED",
+        "IN_COLLECTION",
+        "IN_RECYCLING",
+        "RECYCLED"
+      ],
+      "description": "Current lifecycle status of the device."
+    },
+    "qrCode": {
+      "type": "string",
+      "pattern": "^QR-DEV_[A-Z0-9]{6,12}$",
+      "description": "Synthetic QR code identifier linked to the device asset."
+    },
+    "nfcTagId": {
+      "type": "string",
+      "pattern": "^NFC-[A-Z0-9]{10,16}$",
+      "description": "Synthetic NFC tag identifier linked to the device asset."
+    },
+    "hazardousMaterials": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "Lead",
+          "Mercury",
+          "Cadmium",
+          "Chromium",
+          "Brominated Flame Retardants",
+          "Lithium Battery",
+          "Nickel",
+          "Copper",
+          "None"
+        ]
+      },
+      "description": "Hazardous or recoverable materials associated with the device."
+    },
+    "complianceRegion": {
+      "type": "string",
+      "enum": [
+        "Malaysia-DOE",
+        "Malaysia-Scheduled-Waste",
+        "Malaysia-E-Waste",
+        "Malaysia-ESG",
+        "ASEAN-E-Waste"
+      ],
+      "description": "Malaysia-focused compliance or reporting context used for simulation."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record update timestamp."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "batchId",
+        "dataQualityScore"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "malaysia-synthetic-generator"
+          ]
+        },
+        "batchId": {
+          "type": "string",
+          "pattern": "^MY-BATCH-[0-9]{8}$"
+        },
+        "dataQualityScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

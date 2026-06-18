@@ -1,0 +1,26 @@
+{
+  "name": "ewaste-chaincode",
+  "version": "1.0.0",
+  "description": "Hyperledger Fabric JavaScript chaincode for Malaysia-focused e-waste lifecycle tracking.",
+  "main": "index.js",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=12 <=16"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "mocha \"test/**/*.test.js\" --timeout 10000",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "fabric-contract-api": "2.4.1",
+    "fabric-shim": "2.4.1"
+  },
+  "devDependencies": {
+    "eslint": "8.57.1",
+    "mocha": "10.7.3",
+    "sinon": "17.0.1"
+  }
+}

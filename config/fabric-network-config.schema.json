@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fabric Network Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "fabric",
+    "gateway",
+    "organizations",
+    "malaysiaFacilities"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "fabric": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "gateway": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "organizations": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "malaysiaFacilities": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

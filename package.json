@@ -1,0 +1,53 @@
+{
+  "name": "e-waste-blockchain-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Hyperledger Fabric based circular economy platform for e-waste tracking, auditability, and evaluation against a centralized baseline.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18 <21",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "setup": "bash setup_project.sh",
+    "reproduce": "bash reproduce.sh",
+    "doctor": "bash -c 'echo Checking required tools... && git --version && node --version && npm --version && python3 --version && docker --version && docker compose version && peer version && fabric-ca-client version'",
+    "install:all": "bash -c 'npm install && [ -f chaincode/javascript/package.json ] && npm --prefix chaincode/javascript install || true; [ -f api/package.json ] && npm --prefix api install || true; [ -f baseline/package.json ] && npm --prefix baseline install || true; [ -f frontend/package.json ] && npm --prefix frontend install || true'",
+    "fabric:start": "bash scripts/startFabric.sh",
+    "fabric:stop": "bash scripts/stopFabric.sh",
+    "fabric:clean": "bash scripts/cleanFabric.sh",
+    "data:generate": "python3 scripts/generate_synthetic_data.py",
+    "data:validate": "python3 scripts/validate_synthetic_data.py",
+    "chaincode:test": "bash -c '[ -f chaincode/javascript/package.json ] && npm --prefix chaincode/javascript test || echo Chaincode package is not implemented yet.'",
+    "api:start": "bash -c '[ -f api/package.json ] && npm --prefix api start || echo Blockchain API package is not implemented yet.'",
+    "api:test": "bash -c '[ -f api/package.json ] && npm --prefix api test || echo Blockchain API package is not implemented yet.'",
+    "baseline:start": "bash -c '[ -f baseline/package.json ] && npm --prefix baseline start || echo Baseline package is not implemented yet.'",
+    "baseline:test": "bash -c '[ -f baseline/package.json ] && npm --prefix baseline test || echo Baseline package is not implemented yet.'",
+    "frontend:start": "bash -c '[ -f frontend/package.json ] && npm --prefix frontend start || echo Frontend package is not implemented yet.'",
+    "frontend:build": "bash -c '[ -f frontend/package.json ] && npm --prefix frontend run build || echo Frontend package is not implemented yet.'",
+    "benchmark": "bash scripts/run_benchmarks.sh",
+    "analysis": "node scripts/analysis/statistical-tests.js",
+    "report": "node scripts/generate-final-report.js",
+    "format": "prettier --write \"**/*.{js,json,md,yml,yaml,css,html}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{js,json,md,yml,yaml,css,html}\" --ignore-path .gitignore",
+    "lint:shell": "bash -c 'find . -path ./node_modules -prune -o -name \"*.sh\" -print0 | xargs -0 -r bash -n'",
+    "lint:json": "bash -c 'find . -path ./node_modules -prune -o -name \"*.json\" -print0 | xargs -0 -n1 node -e \"JSON.parse(require(\\\"fs\\\").readFileSync(process.argv[1], \\\"utf8\\\"))\"'",
+    "test": "npm run chaincode:test && npm run api:test && npm run baseline:test"
+  },
+  "keywords": [
+    "hyperledger-fabric",
+    "blockchain",
+    "e-waste",
+    "circular-economy",
+    "supply-chain",
+    "traceability",
+    "nodejs",
+    "react",
+    "postgresql"
+  ],
+  "author": "Final Year Project",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}

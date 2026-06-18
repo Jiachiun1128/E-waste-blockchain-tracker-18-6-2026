@@ -1,0 +1,37 @@
+FROM node:18-bookworm-slim
+
+ENV NODE_ENV=production
+ENV API_HOST=0.0.0.0
+ENV API_PORT=3000
+ENV FABRIC_CHANNEL_NAME=mychannel
+ENV FABRIC_CHAINCODE_NAME=ewaste
+ENV FABRIC_DEFAULT_ORG_KEY=org1
+ENV FABRIC_APP_USER=appUser-org1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates openssl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY api/package.json ./package.json
+
+RUN npm install --omit=dev \
+    && npm cache clean --force
+
+COPY api/ ./
+COPY config/ ./config/
+COPY scripts/enrollAdmin.js ./scripts/enrollAdmin.js
+COPY scripts/registerUser.js ./scripts/registerUser.js
+
+RUN mkdir -p /app/wallet /app/logs \
+    && chown -R node:node /app
+
+USER node
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+CMD ["node", "server.js"]

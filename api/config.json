@@ -1,0 +1,226 @@
+{
+  "project": {
+    "name": "e-waste-blockchain-tracker",
+    "title": "Blockchain-Based Circular Economy Platform for E-Waste Tracking",
+    "countryFocus": "Malaysia",
+    "license": "Apache-2.0"
+  },
+  "api": {
+    "host": "0.0.0.0",
+    "port": 3000,
+    "jsonLimit": "2mb",
+    "urlencodedLimit": "2mb",
+    "baseUrl": "http://localhost:3000"
+  },
+  "logging": {
+    "level": "info",
+    "pretty": true
+  },
+  "cors": {
+    "origin": [
+      "http://localhost:3001",
+      "http://localhost:8080",
+      "http://127.0.0.1:3001",
+      "http://127.0.0.1:8080"
+    ],
+    "methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "allowedHeaders": [
+      "Content-Type",
+      "Authorization",
+      "X-API-Token",
+      "X-Request-ID",
+      "X-Organization-MSP"
+    ],
+    "credentials": true
+  },
+  "security": {
+    "authRequired": false,
+    "helmet": {
+      "contentSecurityPolicy": false,
+      "crossOriginEmbedderPolicy": false
+    },
+    "rateLimit": {
+      "windowMs": 60000,
+      "maxRequests": 600
+    },
+    "publicPaths": [
+      "/",
+      "/health",
+      "/api/health",
+      "/api/metadata"
+    ],
+    "apiTokens": {
+      "malaysia-producer-consortium-access-token": {
+        "userId": "USR_MYAPI001",
+        "fullName": "Aiman Hakim",
+        "email": "aiman.hakim.2026@gmail.com",
+        "role": "PRODUCER",
+        "organizationMsp": "Org1MSP",
+        "organizationName": "Malaysia Producer Consortium",
+        "fabricIdentity": "appUser-org1"
+      },
+      "klang-valley-collection-access-token": {
+        "userId": "USR_MYAPI002",
+        "fullName": "Nur Aisyah",
+        "email": "nur.aisyah.2026@yahoo.com",
+        "role": "COLLECTOR",
+        "organizationMsp": "Org2MSP",
+        "organizationName": "Klang Valley Collection Centre",
+        "fabricIdentity": "appUser-org2"
+      },
+      "penang-recycling-facility-access-token": {
+        "userId": "USR_MYAPI003",
+        "fullName": "Lim Wei Ming",
+        "email": "lim.weiming.2026@outlook.com",
+        "role": "RECYCLER",
+        "organizationMsp": "Org3MSP",
+        "organizationName": "Penang Certified Recycling Facility",
+        "fabricIdentity": "appUser-org3"
+      },
+      "malaysia-environmental-audit-access-token": {
+        "userId": "USR_MYAPI004",
+        "fullName": "Priya Nair",
+        "email": "priya.nair.2026@hotmail.com",
+        "role": "AUDITOR",
+        "organizationMsp": "Org4MSP",
+        "organizationName": "Malaysia Environmental Audit Authority",
+        "fabricIdentity": "appUser-org4"
+      }
+    }
+  },
+  "fabric": {
+    "channelName": "mychannel",
+    "chaincodeName": "ewaste",
+    "defaultOrganization": "org1",
+    "defaultIdentity": "appUser-org1",
+    "discovery": {
+      "enabled": true,
+      "asLocalhost": true
+    },
+    "commitTimeoutSeconds": 120,
+    "endorseTimeoutSeconds": 60,
+    "submitTimeoutSeconds": 60,
+    "evaluateTimeoutSeconds": 30,
+    "walletPath": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet"
+  },
+  "organizations": {
+    "org1": {
+      "key": "org1",
+      "mspId": "Org1MSP",
+      "organizationName": "Malaysia Producer Consortium",
+      "role": "PRODUCER",
+      "connectionProfile": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org1.json",
+      "walletPath": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet",
+      "identity": "appUser-org1",
+      "location": {
+        "country": "Malaysia",
+        "state": "Kuala Lumpur",
+        "city": "Kuala Lumpur",
+        "facility": "Kuala Lumpur Producer Registration Hub"
+      }
+    },
+    "org2": {
+      "key": "org2",
+      "mspId": "Org2MSP",
+      "organizationName": "Klang Valley Collection Centre",
+      "role": "COLLECTOR",
+      "connectionProfile": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org2.json",
+      "walletPath": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet",
+      "identity": "appUser-org2",
+      "location": {
+        "country": "Malaysia",
+        "state": "Selangor",
+        "city": "Shah Alam",
+        "facility": "Shah Alam E-Waste Collection Centre"
+      }
+    },
+    "org3": {
+      "key": "org3",
+      "mspId": "Org3MSP",
+      "organizationName": "Penang Certified Recycling Facility",
+      "role": "RECYCLER",
+      "connectionProfile": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org3.json",
+      "walletPath": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet",
+      "identity": "appUser-org3",
+      "location": {
+        "country": "Malaysia",
+        "state": "Penang",
+        "city": "Bayan Lepas",
+        "facility": "Bayan Lepas Certified Recycling Plant"
+      }
+    },
+    "org4": {
+      "key": "org4",
+      "mspId": "Org4MSP",
+      "organizationName": "Malaysia Environmental Audit Authority",
+      "role": "AUDITOR",
+      "connectionProfile": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/config/connection-org4.json",
+      "walletPath": "/home/leo/Desktop/FYP/e-waste-blockchain-tracker/api/wallet",
+      "identity": "appUser-org4",
+      "location": {
+        "country": "Malaysia",
+        "state": "Putrajaya",
+        "city": "Putrajaya",
+        "facility": "Putrajaya Environmental Audit Office"
+      }
+    }
+  },
+  "validation": {
+    "categories": [
+      "Temperature Exchange Equipment",
+      "Screens and Monitors",
+      "Lamps",
+      "Large Equipment",
+      "Small Equipment",
+      "Small IT and Telecommunication Equipment"
+    ],
+    "manufacturers": [
+      "Apple",
+      "Samsung",
+      "Sony",
+      "Panasonic",
+      "Dell",
+      "HP",
+      "Lenovo",
+      "Huawei",
+      "LG",
+      "Microsoft",
+      "Philips",
+      "Canon",
+      "Epson",
+      "Acer",
+      "ASUS"
+    ],
+    "hazardousMaterials": [
+      "Lead",
+      "Mercury",
+      "Cadmium",
+      "Chromium",
+      "Brominated Flame Retardants",
+      "Lithium Battery",
+      "Nickel",
+      "Copper",
+      "None"
+    ],
+    "complianceRegions": [
+      "Malaysia-DOE",
+      "Malaysia-Scheduled-Waste",
+      "Malaysia-E-Waste",
+      "Malaysia-ESG",
+      "ASEAN-E-Waste"
+    ],
+    "organizationMsps": [
+      "Org1MSP",
+      "Org2MSP",
+      "Org3MSP",
+      "Org4MSP"
+    ]
+  }
+}

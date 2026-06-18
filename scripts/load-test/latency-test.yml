@@ -1,0 +1,31 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 3
+      name: "Latency warm-up"
+    - duration: 90
+      arrivalRate: 20
+      name: "Latency measurement"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+      X-API-Token: "malaysia-environmental-audit-access-token"
+      X-Organization-MSP: "Org4MSP"
+  ensure:
+    thresholds:
+      - http.response_time.median: 900
+      - http.response_time.p95: 2000
+      - http.response_time.p99: 3500
+
+scenarios:
+  - name: "Audit latency under controlled load"
+    flow:
+      - get:
+          url: "/audit/DEV_INIT001"
+      - think: 1
+      - get:
+          url: "/devices/DEV_INIT001/history"
+      - think: 1
+      - get:
+          url: "/analytics/summary"

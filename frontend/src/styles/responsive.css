@@ -1,0 +1,136 @@
+/* Large tablet layout removes the sticky sidebar and stacks primary grids */
+@media (max-width: 1280px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-panel {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar-highlight {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-grid,
+  .dashboard-grid-wide,
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-columns,
+  .comparison-matrix,
+  .snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet layout simplifies navigation, metrics, and evidence grids */
+@media (max-width: 900px) {
+  .navbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .navbar-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .navbar-source-group {
+    width: 100%;
+  }
+
+  .navbar-source {
+    flex: 1;
+  }
+
+  .hero-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-panel h1 {
+    font-size: clamp(2rem, 10vw, 3.25rem);
+  }
+
+  .metrics-grid,
+  .metrics-grid.compact,
+  .analytics-columns,
+  .comparison-matrix,
+  .snapshot-grid,
+  .audit-grid,
+  .history-details,
+  .transfer-summary,
+  .sidebar-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pseudo-qr {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+/* Mobile layout reduces spacing and ensures forms are single-column */
+@media (max-width: 680px) {
+  .page-layout,
+  .standalone-page {
+    width: min(100% - 24px, 1480px);
+    padding-top: 18px;
+  }
+
+  .dashboard-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .hero-panel {
+    padding: 26px;
+    border-radius: 26px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+  }
+
+  .device-form,
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar-source-group {
+    flex-direction: column;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-card strong {
+    font-size: 1.35rem;
+  }
+
+  .history-item,
+  .audit-event {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    min-width: 760px;
+  }
+
+  th,
+  td {
+    padding: 12px 10px;
+  }
+}

@@ -1,0 +1,55 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 20
+      arrivalRate: 2
+      name: "Transfer warm-up"
+    - duration: 60
+      arrivalRate: 10
+      name: "Controlled transfer test"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+  ensure:
+    thresholds:
+      - http.response_time.p95: 2500
+      - http.codes.200: 70
+
+scenarios:
+  - name: "Producer to collector custody transfer"
+    weight: 50
+    flow:
+      - post:
+          url: "/devices/DEV_LOAD001/transfer"
+          headers:
+            X-API-Token: "malaysia-producer-consortium-access-token"
+            X-Organization-MSP: "Org1MSP"
+          json:
+            newOwner: "Org2MSP"
+            actorUserId: "USR_MYAPI001"
+            location:
+              country: "Malaysia"
+              state: "Selangor"
+              city: "Shah Alam"
+              facility: "Shah Alam E-Waste Collection Centre"
+            evidenceHash: "8a2bb7fd07f76795b3ec34668eb2fbf6743223cc89f4cf230db9b4edc67c513f"
+            notes: "Load test custody transfer from producer to collector in Malaysia."
+
+  - name: "Collector to recycler custody transfer"
+    weight: 50
+    flow:
+      - post:
+          url: "/devices/DEV_LOAD002/transfer"
+          headers:
+            X-API-Token: "klang-valley-collection-access-token"
+            X-Organization-MSP: "Org2MSP"
+          json:
+            newOwner: "Org3MSP"
+            actorUserId: "USR_MYAPI002"
+            location:
+              country: "Malaysia"
+              state: "Penang"
+              city: "Bayan Lepas"
+              facility: "Bayan Lepas Certified Recycling Plant"
+            evidenceHash: "d6023cb02038ad3af9100de90858e0f95a202539bb6779f653930155d6769798"
+            notes: "Load test custody transfer from collector to recycler in Malaysia."

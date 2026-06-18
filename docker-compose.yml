@@ -1,0 +1,160 @@
+# This Compose file defines the production-style application stack.
+services:
+  # The PostgreSQL service stores the centralized baseline dataset.
+  postgres:
+    image: postgres:16-alpine
+    container_name: ewaste-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ewaste_baseline}
+      POSTGRES_USER: ${POSTGRES_USER:-ewaste_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_for_real_deployment}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - app_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ewaste_user} -d ${POSTGRES_DB:-ewaste_baseline}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # The blockchain API service connects the web application to Hyperledger Fabric.
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: ewaste-blockchain-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      API_PORT: ${API_PORT:-3000}
+      FABRIC_CHANNEL_NAME: ${FABRIC_CHANNEL_NAME:-mychannel}
+      FABRIC_CHAINCODE_NAME: ${FABRIC_CHAINCODE_NAME:-ewaste}
+      FABRIC_DEFAULT_ORG: ${FABRIC_DEFAULT_ORG:-Org1MSP}
+      FABRIC_CONNECTION_PROFILE: ${FABRIC_CONNECTION_PROFILE:-../config/connection-org1.json}
+      FABRIC_WALLET_PATH: ${FABRIC_WALLET_PATH:-./wallet}
+      FABRIC_APP_USER: ${FABRIC_APP_USER:-appUser}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      JWT_SECRET: ${JWT_SECRET:-replace_this_demo_secret_before_real_deployment}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    volumes:
+      - api_wallet:/app/wallet
+      - ./config:/app/config:ro
+    networks:
+      - app_net
+      - fabric_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # The centralized baseline API service exposes SQL-based comparison endpoints.
+  baseline:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.baseline
+    container_name: ewaste-baseline-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      BASELINE_PORT: ${BASELINE_PORT:-3002}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-ewaste_baseline}
+      POSTGRES_USER: ${POSTGRES_USER:-ewaste_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_for_real_deployment}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      JWT_SECRET: ${JWT_SECRET:-replace_this_demo_secret_before_real_deployment}
+    ports:
+      - "${BASELINE_PORT:-3002}:3002"
+    networks:
+      - app_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # The frontend service hosts the React dashboard.
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: ewaste-frontend
+    restart: unless-stopped
+    environment:
+      REACT_APP_BLOCKCHAIN_API_URL: ${REACT_APP_BLOCKCHAIN_API_URL:-http://localhost:3000}
+      REACT_APP_BASELINE_API_URL: ${REACT_APP_BASELINE_API_URL:-http://localhost:3002}
+    ports:
+      - "${FRONTEND_PORT:-3001}:80"
+    networks:
+      - app_net
+    depends_on:
+      - api
+      - baseline
+
+  # The NGINX service provides a single reverse-proxy entry point.
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.nginx
+    container_name: ewaste-nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_HTTP_PORT:-8080}:80"
+    networks:
+      - app_net
+    depends_on:
+      - frontend
+      - api
+      - baseline
+
+  # The Prometheus service is optional and collects system metrics.
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: ewaste-prometheus
+    restart: unless-stopped
+    profiles:
+      - monitoring
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - app_net
+
+  # The Grafana service is optional and visualizes metrics dashboards.
+  grafana:
+    image: grafana/grafana:11.1.4
+    container_name: ewaste-grafana
+    restart: unless-stopped
+    profiles:
+      - monitoring
+    ports:
+      - "3003:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - app_net
+    depends_on:
+      - prometheus
+
+# The named volumes persist stateful service data.
+volumes:
+  postgres_data:
+  api_wallet:
+  grafana_data:
+
+# The application network connects application services.
+networks:
+  app_net:
+    name: ewaste_app_net
+    driver: bridge
+
+  # The Fabric network must already exist after scripts/startFabric.sh starts the test network.
+  fabric_net:
+    name: fabric_test
+    external: true

@@ -1,0 +1,144 @@
+# This workflow validates formatting, syntax, and package health.
+
+name: CI
+
+on:
+  # The workflow runs on pushes to main and development branches.
+  push:
+    branches:
+      - main
+      - dev
+      - "feature/**"
+
+  # The workflow runs on pull requests targeting main and dev.
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  validate:
+    # The job runs on the latest Ubuntu runner to match the Linux development target.
+    runs-on: ubuntu-latest
+
+    steps:
+      # The workflow checks out the repository source code.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # The workflow installs Node.js 18 to match the project runtime.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      # The workflow installs Python for data scripts and analysis scripts.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The workflow displays tool versions for reproducibility.
+      - name: Show tool versions
+        run: |
+          node --version
+          npm --version
+          python --version
+          pip --version
+          docker --version
+
+      # The workflow installs root development dependencies when package.json exists.
+      - name: Install root dependencies
+        run: |
+          if [ -f package.json ]; then
+            npm install
+          fi
+
+      # The workflow installs Python dependencies when requirements.txt exists.
+      - name: Install Python dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip install --upgrade pip
+            python -m pip install -r requirements.txt
+          fi
+
+      # The workflow checks JSON syntax across tracked JSON files.
+      - name: Validate JSON syntax
+        run: |
+          find . \
+            -path ./node_modules -prune -o \
+            -path ./.git -prune -o \
+            -name "*.json" -print0 | \
+          xargs -0 -r -n1 node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))'
+
+      # The workflow checks shell script syntax without executing scripts.
+      - name: Validate shell script syntax
+        run: |
+          find . \
+            -path ./node_modules -prune -o \
+            -path ./.git -prune -o \
+            -name "*.sh" -print0 | \
+          xargs -0 -r bash -n
+
+      # The workflow checks Python script syntax without executing project workflows.
+      - name: Validate Python script syntax
+        run: |
+          find . \
+            -path ./.venv -prune -o \
+            -path ./node_modules -prune -o \
+            -path ./.git -prune -o \
+            -name "*.py" -print0 | \
+          xargs -0 -r python -m py_compile
+
+      # The workflow validates root formatting when Prettier is installed.
+      - name: Check formatting
+        run: |
+          if [ -f package.json ]; then
+            npm run format:check
+          fi
+
+      # The workflow validates Docker Compose syntax without building images.
+      - name: Validate Docker Compose configuration
+        run: |
+          docker compose -f docker-compose.yml config > /tmp/docker-compose.rendered.yml
+          docker compose -f docker-compose.dev.yml config > /tmp/docker-compose-dev.rendered.yml
+
+      # The workflow installs and tests the chaincode package when available.
+      - name: Test chaincode package when implemented
+        run: |
+          if [ -f chaincode/javascript/package.json ]; then
+            npm install --prefix chaincode/javascript
+            npm --prefix chaincode/javascript test
+          else
+            echo "Chaincode package is not implemented yet."
+          fi
+
+      # The workflow installs and tests the blockchain API package when available.
+      - name: Test blockchain API package when implemented
+        run: |
+          if [ -f api/package.json ]; then
+            npm install --prefix api
+            npm --prefix api test
+          else
+            echo "Blockchain API package is not implemented yet."
+          fi
+
+      # The workflow installs and tests the baseline API package when available.
+      - name: Test baseline API package when implemented
+        run: |
+          if [ -f baseline/package.json ]; then
+            npm install --prefix baseline
+            npm --prefix baseline test
+          else
+            echo "Baseline API package is not implemented yet."
+          fi
+
+      # The workflow builds the frontend package when available.
+      - name: Build frontend package when implemented
+        run: |
+          if [ -f frontend/package.json ]; then
+            npm install --prefix frontend
+            npm --prefix frontend run build
+          else
+            echo "Frontend package is not implemented yet."
+          fi

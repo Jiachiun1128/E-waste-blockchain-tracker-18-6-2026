@@ -1,0 +1,41 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm-up dashboard traffic"
+    - duration: 60
+      arrivalRate: 25
+      rampTo: 75
+      name: "Ramp blockchain API throughput"
+    - duration: 120
+      arrivalRate: 100
+      name: "Sustain target throughput"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+      X-API-Token: "malaysia-producer-consortium-access-token"
+      X-Organization-MSP: "Org1MSP"
+  ensure:
+    thresholds:
+      - http.response_time.p95: 2000
+      - http.codes.200: 95
+
+scenarios:
+  - name: "Blockchain dashboard read throughput"
+    weight: 70
+    flow:
+      - get:
+          url: "/devices"
+      - get:
+          url: "/analytics/summary"
+
+  - name: "Blockchain provenance lookup throughput"
+    weight: 30
+    flow:
+      - get:
+          url: "/devices/DEV_INIT001"
+      - get:
+          url: "/devices/DEV_INIT001/history"
+      - get:
+          url: "/audit/DEV_INIT001"

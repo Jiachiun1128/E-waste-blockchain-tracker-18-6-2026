@@ -1,0 +1,96 @@
+{
+  "roles": {
+    "PRODUCER": {
+      "displayName": "Producer",
+      "organizationMsp": "Org1MSP",
+      "organizationName": "Malaysia Producer Consortium",
+      "permissions": [
+        "device:create",
+        "device:read",
+        "device:transfer",
+        "device:history",
+        "analytics:read"
+      ],
+      "allowedStatuses": [
+        "MANUFACTURED"
+      ],
+      "allowedTransfers": [
+        "Org2MSP"
+      ]
+    },
+    "COLLECTOR": {
+      "displayName": "Collector",
+      "organizationMsp": "Org2MSP",
+      "organizationName": "Klang Valley Collection Centre",
+      "permissions": [
+        "device:read",
+        "device:transfer",
+        "device:history",
+        "analytics:read"
+      ],
+      "allowedStatuses": [
+        "IN_COLLECTION"
+      ],
+      "allowedTransfers": [
+        "Org3MSP"
+      ]
+    },
+    "RECYCLER": {
+      "displayName": "Recycler",
+      "organizationMsp": "Org3MSP",
+      "organizationName": "Penang Certified Recycling Facility",
+      "permissions": [
+        "device:read",
+        "device:history",
+        "device:recycle",
+        "analytics:read"
+      ],
+      "allowedStatuses": [
+        "IN_RECYCLING",
+        "RECYCLED"
+      ],
+      "allowedTransfers": []
+    },
+    "AUDITOR": {
+      "displayName": "Auditor",
+      "organizationMsp": "Org4MSP",
+      "organizationName": "Malaysia Environmental Audit Authority",
+      "permissions": [
+        "device:read",
+        "device:history",
+        "audit:read",
+        "analytics:read",
+        "report:read"
+      ],
+      "allowedStatuses": [
+        "MANUFACTURED",
+        "IN_COLLECTION",
+        "IN_RECYCLING",
+        "RECYCLED"
+      ],
+      "allowedTransfers": []
+    }
+  },
+  "statusFlow": {
+    "MANUFACTURED": {
+      "owner": "Org1MSP",
+      "nextStatus": "IN_COLLECTION",
+      "nextOwner": "Org2MSP"
+    },
+    "IN_COLLECTION": {
+      "owner": "Org2MSP",
+      "nextStatus": "IN_RECYCLING",
+      "nextOwner": "Org3MSP"
+    },
+    "IN_RECYCLING": {
+      "owner": "Org3MSP",
+      "nextStatus": "RECYCLED",
+      "nextOwner": "Org3MSP"
+    },
+    "RECYCLED": {
+      "owner": "Org3MSP",
+      "nextStatus": null,
+      "nextOwner": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: ewaste-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      timeInterval: 15s
+      httpMethod: POST
+
+  - name: PostgreSQL Baseline
+    uid: ewaste-postgres-baseline
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    database: ewaste_baseline
+    user: ewaste_user
+    secureJsonData:
+      password: EwasteMalaysia2026Secure
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1500
+      timescaledb: false

@@ -1,0 +1,85 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Environment
+.env
+.env.local
+.env.development
+.env.production
+
+# environment file.
+!.env.example
+
+# Build outputs
+build/
+dist/
+coverage/
+
+# Logs
+*.log
+results/logs/*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Fabric generated crypto/materials
+network/organizations/peerOrganizations/
+network/organizations/ordererOrganizations/
+network/channel-artifacts/*.block
+network/channel-artifacts/*.tx
+network/channel-artifacts/*.pb
+network/system-genesis-block/*.block
+
+# Fabric
+!network/channel-artifacts/.gitkeep
+!network/system-genesis-block/.gitkeep
+
+# Wallet identities
+api/wallet/*
+!api/wallet/.gitkeep
+
+# Generated data/results
+data/raw/*.json
+data/processed/*.json
+data/processed/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+results/performance/*.json
+results/security/*.json
+results/user-study/*.json
+results/reproduction/*.json
+results/*.md
+!results/performance/.gitkeep
+!results/security/.gitkeep
+!results/user-study/.gitkeep
+!results/charts/.gitkeep
+!results/logs/.gitkeep
+!results/reproduction/.gitkeep
+results/charts/*.png
+results/charts/*.jpg
+results/charts/*.svg
+
+# Demo generated media
+demo/system_overview.mp4
+demo/screenshots/*.png
+demo/screenshots/*.jpg
+!demo/screenshots/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak

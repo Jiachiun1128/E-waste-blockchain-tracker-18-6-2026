@@ -1,0 +1,122 @@
+# This Compose file defines a development stack with source bind mounts.
+services:
+  # The PostgreSQL service stores centralized baseline records during development.
+  postgres:
+    image: postgres:16-alpine
+    container_name: ewaste-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ewaste_baseline}
+      POSTGRES_USER: ${POSTGRES_USER:-ewaste_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_for_real_deployment}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - app_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ewaste_user} -d ${POSTGRES_DB:-ewaste_baseline}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # The blockchain API service runs with development source mounts.
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: ewaste-dev-blockchain-api
+    restart: unless-stopped
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+      API_PORT: ${API_PORT:-3000}
+      FABRIC_CHANNEL_NAME: ${FABRIC_CHANNEL_NAME:-mychannel}
+      FABRIC_CHAINCODE_NAME: ${FABRIC_CHAINCODE_NAME:-ewaste}
+      FABRIC_DEFAULT_ORG: ${FABRIC_DEFAULT_ORG:-Org1MSP}
+      FABRIC_CONNECTION_PROFILE: ${FABRIC_CONNECTION_PROFILE:-../config/connection-org1.json}
+      FABRIC_WALLET_PATH: ${FABRIC_WALLET_PATH:-./wallet}
+      FABRIC_APP_USER: ${FABRIC_APP_USER:-appUser}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      JWT_SECRET: ${JWT_SECRET:-replace_this_demo_secret_before_real_deployment}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    volumes:
+      - ./api:/app
+      - ./config:/app/config:ro
+      - api_dev_wallet:/app/wallet
+    networks:
+      - app_net
+      - fabric_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # The centralized baseline API service runs with development source mounts.
+  baseline:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.baseline
+    container_name: ewaste-dev-baseline-api
+    restart: unless-stopped
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+      BASELINE_PORT: ${BASELINE_PORT:-3002}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-ewaste_baseline}
+      POSTGRES_USER: ${POSTGRES_USER:-ewaste_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_for_real_deployment}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      JWT_SECRET: ${JWT_SECRET:-replace_this_demo_secret_before_real_deployment}
+    ports:
+      - "${BASELINE_PORT:-3002}:3002"
+    volumes:
+      - ./baseline:/app
+    networks:
+      - app_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # The frontend service runs the React development server.
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+      target: development
+    container_name: ewaste-dev-frontend
+    restart: unless-stopped
+    command: npm start
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      REACT_APP_BLOCKCHAIN_API_URL: ${REACT_APP_BLOCKCHAIN_API_URL:-http://localhost:3000}
+      REACT_APP_BASELINE_API_URL: ${REACT_APP_BASELINE_API_URL:-http://localhost:3002}
+    ports:
+      - "${FRONTEND_PORT:-3001}:3000"
+    volumes:
+      - ./frontend:/app
+    networks:
+      - app_net
+    depends_on:
+      - api
+      - baseline
+
+# The named volumes persist development service state.
+volumes:
+  postgres_dev_data:
+  api_dev_wallet:
+
+# The application network connects local development services.
+networks:
+  app_net:
+    name: ewaste_dev_app_net
+    driver: bridge
+
+  # The Fabric network must already exist after scripts/startFabric.sh starts the test network.
+  fabric_net:
+    name: fabric_test
+    external: true

@@ -1,0 +1,19 @@
+{
+  "transactionId": "TX_MY001A2026",
+  "deviceId": "DEV_MY001A",
+  "action": "TRANSFERRED",
+  "fromOwner": "Org1MSP",
+  "toOwner": "Org2MSP",
+  "statusBefore": "MANUFACTURED",
+  "statusAfter": "IN_COLLECTION",
+  "timestamp": "2025-01-20T10:30:00Z",
+  "actorUserId": "USR_MY002A",
+  "location": {
+    "country": "Malaysia",
+    "state": "Selangor",
+    "city": "Shah Alam",
+    "facility": "Shah Alam E-Waste Collection Centre"
+  },
+  "evidenceHash": "8a2bb7fd07f76795b3ec34668eb2fbf6743223cc89f4cf230db9b4edc67c513f",
+  "notes": "Device custody was transferred in Malaysia from Org1MSP to Org2MSP."
+}

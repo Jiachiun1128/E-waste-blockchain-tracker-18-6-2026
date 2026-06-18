@@ -1,0 +1,38 @@
+config:
+  target: "http://localhost:3002"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Baseline warm-up"
+    - duration: 60
+      arrivalRate: 25
+      rampTo: 75
+      name: "Ramp centralized baseline throughput"
+    - duration: 120
+      arrivalRate: 100
+      name: "Sustain baseline throughput"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+      X-Organization-MSP: "Org1MSP"
+  ensure:
+    thresholds:
+      - http.response_time.p95: 1500
+      - http.codes.200: 95
+
+scenarios:
+  - name: "Centralized baseline dashboard reads"
+    weight: 70
+    flow:
+      - get:
+          url: "/devices"
+      - get:
+          url: "/devices/DEV_MYBASE01"
+
+  - name: "Centralized baseline audit reads"
+    weight: 30
+    flow:
+      - get:
+          url: "/devices/DEV_MYBASE01/history"
+      - get:
+          url: "/audit/DEV_MYBASE01"
